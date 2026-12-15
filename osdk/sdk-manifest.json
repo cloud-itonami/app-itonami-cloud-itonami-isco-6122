@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isco-612-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsco6122",
+  "ontologySha256": "4a7cab9d23846d58f540e3bb350aee5f80ba7af1eca96bfca7e8c694a49151c1",
+  "ontologyMetadataSha256": "6aa8f90e6eaa1b54cfcbbd38c2bd4fb62288b838338c54c61909234943e11b91",
+  "sdkTreeSha256": "b3089092eaee1dd11554887c5ba6cd2fc37f1ebd903afa357ed9b433887602b0",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "453cf1c29886b56c4beb3f19fbf35440a0c64928d6578675eb76ca3cbf9560d5"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "b597cef6302cd42765c1829dfabb1c19d78e9c03f96f144de7c5a4fe89d51665"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "86a844397e9a36f905c8a5b1ed0603d95442e37e23a8720caed0ff1dc3527330"
+    },
+    {
+      "path": "sdk/ontology/actions/approveGovernanceDecision.ts",
+      "sha256": "eaa9ff16087b26a5bb8caa864b0c117c4608a2c8db498f491deabcee5dd58807"
+    },
+    {
+      "path": "sdk/ontology/actions/escalateHealthEvent.ts",
+      "sha256": "d55129eabf700e8910e2cf5f3d6fa441a4a49546bdb87641bfd6fec1b95b1a0b"
+    },
+    {
+      "path": "sdk/ontology/actions/proposeFeedDose.ts",
+      "sha256": "f42c5ff0e74f6bea3563361c5f1f8650330813003f1fb1c74d1190af109e7788"
+    },
+    {
+      "path": "sdk/ontology/actions/registerNewCoop.ts",
+      "sha256": "9d79e36894c30867e468078ef3f9a59dcec3f98a86631fe369fb6b2ac1df4bc3"
+    },
+    {
+      "path": "sdk/ontology/actions/sealAuditEntry.ts",
+      "sha256": "25268f5634397d5ffa22c2681ffe52e7e45a2bd67e30cc80ca73a43240866d6b"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "c6a0d77f9951e4616bdabba6dac3417e427c2e46555171d25396c8f62635fdcf"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "90de2fb6c56a8e1fcf6731435e486d17ee4f091745a07807d63ed2d30aceb1c7"
+    },
+    {
+      "path": "sdk/ontology/objects/AuditLedgerEntry.ts",
+      "sha256": "328ef9c75eae3a67f2dcf6303d48ec441d297c57631faf0348b48befdcb8327b"
+    },
+    {
+      "path": "sdk/ontology/objects/FeedDispenseRecord.ts",
+      "sha256": "e6fa1b4cf0bf18da1ef95d3c0018452482fa78786713a3aa908899d07985c3a4"
+    },
+    {
+      "path": "sdk/ontology/objects/PoultryBirdFlock.ts",
+      "sha256": "e28016da497c03c4080d6b219b6e53e1b2e6fff39f1432abb542e29636b08b7b"
+    },
+    {
+      "path": "sdk/ontology/objects/PoultryCoop.ts",
+      "sha256": "1c7bfcb0588986c7aa4477317a399ac11def65cfb7fce9fb76b8993ab9cc2546"
+    },
+    {
+      "path": "sdk/ontology/objects/PoultryHealthEvent.ts",
+      "sha256": "8da1989b31c18562ee4a056b10a432e8105d3f58a0c84b5e0dcca1079c45b3f6"
+    },
+    {
+      "path": "sdk/ontology/objects/ProductionGovernanceDecision.ts",
+      "sha256": "dade715fb10a7093a92e1b53f73449f1b17324e2b3e97baceaa28e14e7552f7f"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}

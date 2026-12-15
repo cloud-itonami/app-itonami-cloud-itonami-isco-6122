@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isco-6122
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.poultryproductionisco6122.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isco-6122")
+  (:iri-base "https://itonami.cloud/ns/poultry-production-isco-6122#")
+
+  (class :poultry-production-isco-6122/PoultryCoop
+    (:extends [:kotoba/Resource])
+    (:implements [:poultry-production-isco-6122/DomainGovernedArtifact])
+    (:primary-key :poultry-production-isco-6122/entityId)
+    (:required [:poultry-production-isco-6122/entityId :poultry-production-isco-6122/coopName :poultry-production-isco-6122/registeredBirdCount :poultry-production-isco-6122/perBirdFeedCeilingGrams :poultry-production-isco-6122/lastInspectionTimestamp :poultry-production-isco-6122/isActive])
+    (:invariant "proposedDoseGrams / targetBirdCount <= perBirdFeedCeilingGrams")
+    (:meaning "Arithmetic governance constraint"))
+
+  (class :poultry-production-isco-6122/PoultryBirdFlock
+    (:extends [:kotoba/Resource])
+    (:implements [:poultry-production-isco-6122/DomainGovernedArtifact])
+    (:primary-key :poultry-production-isco-6122/entityId)
+    (:required [:poultry-production-isco-6122/entityId :poultry-production-isco-6122/breedCode :poultry-production-isco-6122/ageCohortDays :poultry-production-isco-6122/currentPopulation :poultry-production-isco-6122/productionStage :poultry-production-isco-6122/lastHealthCheckTimestamp])
+    (:invariant "eventType in ['medication', 'outbreak'] implies requiresHumanSignoff == true")
+    (:meaning "Trust control gate"))
+
+  (class :poultry-production-isco-6122/FeedDispenseRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:poultry-production-isco-6122/DomainGovernedArtifact])
+    (:primary-key :poultry-production-isco-6122/entityId)
+    (:required [:poultry-production-isco-6122/entityId :poultry-production-isco-6122/proposedDoseGrams :poultry-production-isco-6122/targetBirdCount :poultry-production-isco-6122/dispenseTimestamp :poultry-production-isco-6122/governanceApproved :poultry-production-isco-6122/robotOperatorId])
+    (:invariant "transition order: intake -> advise -> govern -> decide -> (commit | hold)")
+    (:meaning "Langgraph StateGraph orchestrator"))
+
+  (class :poultry-production-isco-6122/PoultryHealthEvent
+    (:extends [:kotoba/Resource])
+    (:implements [:poultry-production-isco-6122/DomainGovernedArtifact])
+    (:primary-key :poultry-production-isco-6122/entityId)
+    (:required [:poultry-production-isco-6122/entityId :poultry-production-isco-6122/eventType :poultry-production-isco-6122/affectedBirdCount :poultry-production-isco-6122/requiresHumanSignoff :poultry-production-isco-6122/detectedTimestamp :poultry-production-isco-6122/resolutionStatus])
+    (:invariant "the governor never dispatches hardware; it only gates what the coop-monitoring robot may execute")
+    (:meaning "Hardware dispatch boundary"))
+
+  (class :poultry-production-isco-6122/ProductionGovernanceDecision
+    (:extends [:kotoba/Resource])
+    (:implements [:poultry-production-isco-6122/DomainGovernedArtifact])
+    (:primary-key :poultry-production-isco-6122/entityId)
+    (:required [:poultry-production-isco-6122/entityId :poultry-production-isco-6122/decisionType :poultry-production-isco-6122/confidenceScore :poultry-production-isco-6122/humanApprovalRequired :poultry-production-isco-6122/decidedTimestamp :poultry-production-isco-6122/graphState])
+    (:invariant "once isImmutable == true, no field mutation is permitted")
+    (:meaning "Ledger integrity constraint"))
+
+  (class :poultry-production-isco-6122/AuditLedgerEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:poultry-production-isco-6122/DomainGovernedArtifact])
+    (:primary-key :poultry-production-isco-6122/entityId)
+    (:required [:poultry-production-isco-6122/entityId :poultry-production-isco-6122/actionType :poultry-production-isco-6122/actorId :poultry-production-isco-6122/entryTimestamp :poultry-production-isco-6122/ledgerHash :poultry-production-isco-6122/isImmutable])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "An immutable audit trail entry recording governance actions, robot commands, and human approvals."))
+
+  (relation :poultry-production-isco-6122/coopContainsFlock
+    (:from :poultry-production-isco-6122/PoultryCoop)
+    (:to :poultry-production-isco-6122/PoultryBirdFlock)
+    (:foreign-key :poultry-production-isco-6122/entityId))
+
+  (relation :poultry-production-isco-6122/flockSubjectToHealthEvent
+    (:from :poultry-production-isco-6122/PoultryBirdFlock)
+    (:to :poultry-production-isco-6122/PoultryHealthEvent)
+    (:foreign-key :poultry-production-isco-6122/entityId))
+
+  (relation :poultry-production-isco-6122/feedRecordGovernedByDecision
+    (:from :poultry-production-isco-6122/FeedDispenseRecord)
+    (:to :poultry-production-isco-6122/ProductionGovernanceDecision)
+    (:foreign-key :poultry-production-isco-6122/entityId))
+
+  (relation :poultry-production-isco-6122/decisionLoggedInAudit
+    (:from :poultry-production-isco-6122/ProductionGovernanceDecision)
+    (:to :poultry-production-isco-6122/AuditLedgerEntry)
+    (:foreign-key :poultry-production-isco-6122/entityId))
+
+  (relation :poultry-production-isco-6122/coopGeneratesFeedRecord
+    (:from :poultry-production-isco-6122/PoultryCoop)
+    (:to :poultry-production-isco-6122/FeedDispenseRecord)
+    (:foreign-key :poultry-production-isco-6122/entityId))
+
+  (action :poultry-production-isco-6122/register-new-coop
+    (:target :poultry-production-isco-6122/PoultryCoop)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Registers a new poultry coop with bird capacity and per-bird feed ceiling, initializing the governance pipeline."))
+
+  (action :poultry-production-isco-6122/propose-feed-dose
+    (:target :poultry-production-isco-6122/FeedDispenseRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a proposed feed dispensing record that is validated against the coop's per-bird ceiling before governor review."))
+
+  (action :poultry-production-isco-6122/escalate-health-event
+    (:target :poultry-production-isco-6122/PoultryHealthEvent)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Flags a health event for mandatory human sign-off, blocking automated resolution for medication or outbreak cases."))
+
+  (action :poultry-production-isco-6122/approve-governance-decision
+    (:target :poultry-production-isco-6122/ProductionGovernanceDecision)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Records human approval of a governance decision, transitioning the Langgraph state from hold to commit."))
+
+  (action :poultry-production-isco-6122/seal-audit-entry
+    (:target :poultry-production-isco-6122/AuditLedgerEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Computes the cryptographic hash and marks the audit entry as immutable for tamper-evident recordkeeping."))
+
+)
