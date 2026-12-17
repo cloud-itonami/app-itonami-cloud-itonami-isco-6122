@@ -1,5 +1,3 @@
-export { approveGovernanceDecision } from './actions/approveGovernanceDecision.js';
-export { escalateHealthEvent } from './actions/escalateHealthEvent.js';
-export { proposeFeedDose } from './actions/proposeFeedDose.js';
-export { registerNewCoop } from './actions/registerNewCoop.js';
-export { sealAuditEntry } from './actions/sealAuditEntry.js';
+export { confirmTaxonomyScheme } from './actions/confirmTaxonomyScheme.js';
+export { recordCrosswalkEdge } from './actions/recordCrosswalkEdge.js';
+export { registerConceptNode } from './actions/registerConceptNode.js';

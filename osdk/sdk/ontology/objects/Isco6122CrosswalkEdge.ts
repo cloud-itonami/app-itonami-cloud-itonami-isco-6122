@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { PoultryCoop } from './PoultryCoop.js';
-import type { PoultryHealthEvent } from './PoultryHealthEvent.js';
+import type { Isco6122ConceptNode } from './Isco6122ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,39 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace PoultryBirdFlock {
+export namespace Isco6122CrosswalkEdge {
   export type PropertyKeys =
-    | 'ageCohortDays'
-    | 'breedCode'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
-    | 'currentPopulation'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'lastHealthCheckTimestamp'
-    | 'productionStage'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly healthEvents: PoultryHealthEvent.ObjectSet;
-    readonly housingCoop: $SingleLinkAccessor<PoultryCoop>;
+    readonly sourceConcept: $SingleLinkAccessor<Isco6122ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AgeCohortDays'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly ageCohortDays: $PropType['integer'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'BreedCode'
+     *   display name: 'ConceptNodeId'
      */
-    readonly breedCode: $PropType['string'] | undefined;
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -58,21 +58,15 @@ export namespace PoultryBirdFlock {
     /**
      *   property status: active
      *
-     *   display name: 'CurrentPopulation'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly currentPopulation: $PropType['integer'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -88,15 +82,33 @@ export namespace PoultryBirdFlock {
     /**
      *   property status: active
      *
-     *   display name: 'LastHealthCheckTimestamp'
+     *   display name: 'MappingRelation'
      */
-    readonly lastHealthCheckTimestamp: $PropType['timestamp'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ProductionStage'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly productionStage: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetConceptCode'
+     */
+    readonly targetConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetSchemeCode'
+     */
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -112,35 +124,35 @@ export namespace PoultryBirdFlock {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<PoultryBirdFlock, PoultryBirdFlock.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco6122CrosswalkEdge, Isco6122CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof PoultryBirdFlock.Props = keyof PoultryBirdFlock.Props,
-  > = $Osdk.Instance<PoultryBirdFlock, OPTIONS, K>;
+    K extends keyof Isco6122CrosswalkEdge.Props = keyof Isco6122CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isco6122CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof PoultryBirdFlock.Props = keyof PoultryBirdFlock.Props,
+    K extends keyof Isco6122CrosswalkEdge.Props = keyof Isco6122CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface PoultryBirdFlock extends $ObjectTypeDefinition {
+export interface Isco6122CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'PoultryBirdFlock';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isco6122CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: PoultryBirdFlock.ObjectSet;
-    props: PoultryBirdFlock.Props;
-    linksType: PoultryBirdFlock.Links;
-    strictProps: PoultryBirdFlock.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'PoultryBirdFlock';
-    description: 'A group of poultry birds managed within a specific coop, tracked by breed and age cohort.';
-    displayName: 'Bird Flock';
+    objectSet: Isco6122CrosswalkEdge.ObjectSet;
+    props: Isco6122CrosswalkEdge.Props;
+    linksType: Isco6122CrosswalkEdge.Links;
+    strictProps: Isco6122CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isco6122CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISCO-6122 concepts to external registries.';
+    displayName: 'ISCO-6122 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -148,31 +160,30 @@ export interface PoultryBirdFlock extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      healthEvents: $ObjectMetadata.Link<PoultryHealthEvent, true>;
-      housingCoop: $ObjectMetadata.Link<PoultryCoop, false>;
+      sourceConcept: $ObjectMetadata.Link<Isco6122ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AgeCohortDays'
+       *   display name: 'CanonicalTargetId'
        */
-      ageCohortDays: $PropertyDef<'integer', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'BreedCode'
+       *   display name: 'ConceptNodeId'
        */
-      breedCode: $PropertyDef<'string', 'nullable', 'single'>;
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -182,21 +193,15 @@ export interface PoultryBirdFlock extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CurrentPopulation'
+       *   display name: 'CrosswalkEdgeId'
        */
-      currentPopulation: $PropertyDef<'integer', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -212,15 +217,33 @@ export interface PoultryBirdFlock extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LastHealthCheckTimestamp'
+       *   display name: 'MappingRelation'
        */
-      lastHealthCheckTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProductionStage'
+       *   display name: 'OntologyVerificationState'
        */
-      productionStage: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetConceptCode'
+       */
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetSchemeCode'
+       */
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -234,21 +257,21 @@ export interface PoultryBirdFlock extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.PoultryBirdFlock';
+    rid: 'ri.Isco6122CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const PoultryBirdFlock = {
+export const Isco6122CrosswalkEdge = {
   type: 'object',
-  apiName: 'PoultryBirdFlock',
+  apiName: 'Isco6122CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.PoultryBirdFlock',
+    rid: 'ri.Isco6122CrosswalkEdge',
   },
-} satisfies PoultryBirdFlock & { internalDoNotUseMetadata: { rid: string } } as PoultryBirdFlock;
+} satisfies Isco6122CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isco6122CrosswalkEdge;
