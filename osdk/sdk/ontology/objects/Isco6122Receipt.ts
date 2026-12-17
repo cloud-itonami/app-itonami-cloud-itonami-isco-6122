@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { PoultryBirdFlock } from './PoultryBirdFlock.js';
-import type { FeedDispenseRecord } from './FeedDispenseRecord.js';
+import type { Isco6122SchemeEntry } from './Isco6122SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,33 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace PoultryCoop {
+export namespace Isco6122Receipt {
   export type PropertyKeys =
-    | 'coopName'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isActive'
-    | 'lastInspectionTimestamp'
-    | 'perBirdFeedCeilingGrams'
-    | 'registeredBirdCount'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly feedRecords: FeedDispenseRecord.ObjectSet;
-    readonly flocks: PoultryBirdFlock.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Isco6122SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CoopName'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly coopName: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -58,12 +58,6 @@ export namespace PoultryCoop {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -76,27 +70,39 @@ export namespace PoultryCoop {
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isActive: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastInspectionTimestamp'
+     *   display name: 'ReceiptId'
      */
-    readonly lastInspectionTimestamp: $PropType['timestamp'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'PerBirdFeedCeilingGrams'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly perBirdFeedCeilingGrams: $PropType['double'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RegisteredBirdCount'
+     *   display name: 'RootCid'
      */
-    readonly registeredBirdCount: $PropType['integer'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -109,38 +115,44 @@ export namespace PoultryCoop {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<PoultryCoop, PoultryCoop.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco6122Receipt, Isco6122Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof PoultryCoop.Props = keyof PoultryCoop.Props,
-  > = $Osdk.Instance<PoultryCoop, OPTIONS, K>;
+    K extends keyof Isco6122Receipt.Props = keyof Isco6122Receipt.Props,
+  > = $Osdk.Instance<Isco6122Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof PoultryCoop.Props = keyof PoultryCoop.Props,
+    K extends keyof Isco6122Receipt.Props = keyof Isco6122Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface PoultryCoop extends $ObjectTypeDefinition {
+export interface Isco6122Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'PoultryCoop';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isco6122Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: PoultryCoop.ObjectSet;
-    props: PoultryCoop.Props;
-    linksType: PoultryCoop.Links;
-    strictProps: PoultryCoop.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'PoultryCoop';
-    description: 'A physical housing structure for poultry birds with registered capacity and per-bird feed ceiling.';
-    displayName: 'Poultry Coop';
+    objectSet: Isco6122Receipt.ObjectSet;
+    props: Isco6122Receipt.Props;
+    linksType: Isco6122Receipt.Links;
+    strictProps: Isco6122Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isco6122Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISCO-6122.';
+    displayName: 'ISCO-6122 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -148,25 +160,24 @@ export interface PoultryCoop extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      feedRecords: $ObjectMetadata.Link<FeedDispenseRecord, true>;
-      flocks: $ObjectMetadata.Link<PoultryBirdFlock, true>;
+      schemeEntry: $ObjectMetadata.Link<Isco6122SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CoopName'
+       *   display name: 'CanonicalTargetId'
        */
-      coopName: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -182,12 +193,6 @@ export interface PoultryCoop extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -200,27 +205,39 @@ export interface PoultryCoop extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
+       *   display name: 'OntologyVerificationState'
        */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastInspectionTimestamp'
+       *   display name: 'ReceiptId'
        */
-      lastInspectionTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PerBirdFeedCeilingGrams'
+       *   display name: 'RepositoryAnchorId'
        */
-      perBirdFeedCeilingGrams: $PropertyDef<'double', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RegisteredBirdCount'
+       *   display name: 'RootCid'
        */
-      registeredBirdCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -233,22 +250,28 @@ export interface PoultryCoop extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.PoultryCoop';
+    rid: 'ri.Isco6122Receipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const PoultryCoop = {
+export const Isco6122Receipt = {
   type: 'object',
-  apiName: 'PoultryCoop',
+  apiName: 'Isco6122Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.PoultryCoop',
+    rid: 'ri.Isco6122Receipt',
   },
-} satisfies PoultryCoop & { internalDoNotUseMetadata: { rid: string } } as PoultryCoop;
+} satisfies Isco6122Receipt & { internalDoNotUseMetadata: { rid: string } } as Isco6122Receipt;

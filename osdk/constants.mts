@@ -1,11 +1,33 @@
 export const REPO_FULL_NAME = "cloud-itonami/app-itonami-cloud-itonami-isco-6122" as const;
 export const ONTOLOGY_RID = "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isco-612-v1" as const;
-export const ONTOLOGY_NAMESPACE = "cloud.itonami.poultryproductionisco6122" as const;
+export const ONTOLOGY_NAMESPACE = "cloud.itonami.isco6122" as const;
 export const ONTOLOGY_API_NAME = "cloudItonamiAppItonamiCloudItonamiIsco6122" as const;
-export const ONTOLOGY_DISPLAY_NAME = "Poultry Production Governance Ontology" as const;
-export const ONTOLOGY_SUMMARY = "Ontology for independent poultry operations covering coop management, feed dispensing, bird health, and production governance under ISCO-08 code 6122." as const;
-export const INTERFACE_API_NAME = "DomainGovernedArtifact" as const;
-export const SDK_PACKAGE_NAME = "@itonami/poultry-production-isco-6122-osdk/1" as const;
+export const ONTOLOGY_DISPLAY_NAME = "ISCO-6122 Canonical Taxonomy" as const;
+export const ONTOLOGY_SUMMARY = "ISCO-6122: cloud-itonami-isco-6122" as const;
+export const INTERFACE_API_NAME = "gov.DomainGovernedArtifact" as const;
+export const CROSS_ONTOLOGY_MODE = true as const;
+export const ONTOLOGY_VERIFICATION_STATE = "confirmed" as const;
+export const CANONICAL_PARENT_OBJECT = "oac.BunruiTaikeiScheme" as const;
+export const CANONICAL_PARENT_INTERFACE = "oac.ShokugyoGyoseiBunrui" as const;
+export const IMPORTED_ONTOLOGY_REFS = ["west-manifest.governance-core (gov.DomainGovernedArtifact, gov.RepositoryAnchor)","itonami.oac.keisan.shushu (oac.BunruiTaikeiScheme)"] as const;
+export const CROSS_ONTOLOGY_LINKS = [
+  {
+    "apiName": "isco6122ToRepositoryAnchor",
+    "fromObject": "Isco6122SchemeEntry",
+    "targetObject": "gov.RepositoryAnchor",
+    "targetOntology": "west-manifest.governance-core",
+    "foreignKey": "repositoryAnchorId"
+  },
+  {
+    "apiName": "isco6122ToCanonicalParent",
+    "fromObject": "Isco6122SchemeEntry",
+    "targetObject": "oac.BunruiTaikeiScheme",
+    "targetOntology": "itonami.oac.keisan.shushu",
+    "foreignKey": "canonicalTargetId"
+  }
+] as const;
+export const MD_DOCS_INDEXED = 8 as const;
+export const SDK_PACKAGE_NAME = "@itonami/isco-6122-osdk/1" as const;
 export const GREEN_CROSS_ADR = "ADR-2608130100" as const;
 export const CREDENTIAL_CARDS_ADR = "ADR-0093" as const;
 export const RESERVED_YATAVERSE_PORT = 8788 as const;
@@ -17,33 +39,23 @@ export const GOVERNANCE_STATUSES = ["admitted", "passed", "recorded", "blocked"]
 export type GovernanceStatus = (typeof GOVERNANCE_STATUSES)[number];
 
 export const OBJECT_TYPE_PRIMARY_KEYS = {
-  "PoultryCoop": "entityId",
-  "PoultryBirdFlock": "entityId",
-  "FeedDispenseRecord": "entityId",
-  "PoultryHealthEvent": "entityId",
-  "ProductionGovernanceDecision": "entityId",
-  "AuditLedgerEntry": "entityId"
+  "Isco6122SchemeEntry": "schemeEntryId",
+  "Isco6122ConceptNode": "conceptNodeId",
+  "Isco6122CrosswalkEdge": "crosswalkEdgeId",
+  "Isco6122Receipt": "receiptId"
 } as const;
 export const ACTION_BINDINGS = {
-  "register-new-coop": {
-    "objectType": "PoultryCoop",
-    "primaryKey": "entityId"
+  "confirm-taxonomy-scheme": {
+    "objectType": "Isco6122SchemeEntry",
+    "primaryKey": "schemeEntryId"
   },
-  "propose-feed-dose": {
-    "objectType": "FeedDispenseRecord",
-    "primaryKey": "entityId"
+  "register-concept-node": {
+    "objectType": "Isco6122ConceptNode",
+    "primaryKey": "conceptNodeId"
   },
-  "escalate-health-event": {
-    "objectType": "PoultryHealthEvent",
-    "primaryKey": "entityId"
-  },
-  "approve-governance-decision": {
-    "objectType": "ProductionGovernanceDecision",
-    "primaryKey": "entityId"
-  },
-  "seal-audit-entry": {
-    "objectType": "AuditLedgerEntry",
-    "primaryKey": "entityId"
+  "record-crosswalk-edge": {
+    "objectType": "Isco6122CrosswalkEdge",
+    "primaryKey": "crosswalkEdgeId"
   }
 } as const;
 export type ActionApiName = keyof typeof ACTION_BINDINGS;
